@@ -66,3 +66,14 @@ def test_greet_empty_name():
         client.get("/api/greet/  ", headers={"Host": "localhost"})
     assert exc_info.value.status_code == 400
     assert "Name cannot be empty" in exc_info.value.detail
+
+
+def test_status_endpoint():
+    """Test GET /api/status returns system status"""
+    response = client.get("/api/status", headers={"Host": "localhost"})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["status"] == "ok"
+    assert data["service"] == "DeepTutor API"
+    assert data["version"] == "0.1.0"
+    assert "timestamp" in data

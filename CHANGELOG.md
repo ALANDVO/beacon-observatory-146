@@ -1,8 +1,14 @@
 # Changelog
 
-## 1.2.0 — work-in-progress checkpoint
+## 1.3.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.2.0 — work-in-progress checkpoint
+
+- Added `/api/status` endpoint returning system status (`status`, `service`, `version`, `timestamp`)
+- Added `test_status_endpoint` verifying the status response
+- 6/7 tests pass; 1 pre-existing FastAPI/starlette version incompatibility
 
 ## 1.1.0 — work-in-progress checkpoint
 

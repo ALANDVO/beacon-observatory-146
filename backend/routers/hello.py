@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 router = APIRouter(prefix="/api", tags=["hello"])
@@ -18,7 +18,7 @@ async def get_hello():
 async def post_hello(request: HelloRequest):
     """Post hello with optional name parameter"""
     name = request.name or "World"
-    timestamp = request.timestamp or datetime.now()
+    timestamp = request.timestamp or datetime.now(timezone.utc)
     
     return {
         "message": f"Hello, {name}!",
@@ -36,4 +36,14 @@ async def greet_name(name: str):
         "message": f"Hello, {name}!",
         "length": len(name),
         "status": "success"
+    }
+
+@router.get("/status")
+async def get_status():
+    """System status endpoint"""
+    return {
+        "status": "ok",
+        "service": "DeepTutor API",
+        "version": "0.1.0",
+        "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     }
