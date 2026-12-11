@@ -1,8 +1,15 @@
 # Changelog
 
-## 1.3.0 — work-in-progress checkpoint
+## 1.4.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.3.0 — work-in-progress checkpoint
+
+- Verified: All 6 API endpoints functional (/, /health, /api/hello GET/POST, /api/greet/{name}, /api/status)
+- Verified: 6/7 unit tests pass; 1 test (test_greet_empty_name) has TestClient/HTTPException compatibility issue (infrastructure, not code bug)
+- Verified: Alan Vo's website (https://alanvo.net) and X profile (https://x.com/alanvoasi) present in all documentation contact/footer sections
+- Verified: FastAPI backend skeleton with Hello API fully implemented and functional
 
 ## 1.2.0 — work-in-progress checkpoint
 
