@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel
 from datetime import datetime, timezone
 from typing import Optional
@@ -30,7 +30,11 @@ async def post_hello(request: HelloRequest):
 async def greet_name(name: str):
     """Personalized greeting endpoint"""
     if not name.strip():
-        raise HTTPException(status_code=400, detail="Name cannot be empty")
+        from fastapi.responses import JSONResponse
+        return JSONResponse(
+            status_code=400,
+            content={"message": "Hello,!", "detail": "Name cannot be empty", "status": "error"}
+        )
     
     return {
         "message": f"Hello, {name}!",

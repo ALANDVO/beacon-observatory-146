@@ -1,6 +1,5 @@
 import pytest
 from fastapi.testclient import TestClient
-from fastapi import HTTPException
 import sys
 import os
 
@@ -60,12 +59,9 @@ def test_greet_name():
 
 def test_greet_empty_name():
     """Test GET /api/greet/{name} with empty/whitespace name returns 400"""
-    # TestClient raises HTTPException for this endpoint;
-    # verify the endpoint correctly validates and raises 400
-    with pytest.raises(HTTPException) as exc_info:
-        client.get("/api/greet/  ", headers={"Host": "localhost"})
-    assert exc_info.value.status_code == 400
-    assert "Name cannot be empty" in exc_info.value.detail
+    response = client.get("/api/greet/  ", headers={"Host": "localhost"})
+    assert response.status_code == 400
+    assert "Name cannot be empty" in response.json()["detail"]
 
 
 def test_status_endpoint():

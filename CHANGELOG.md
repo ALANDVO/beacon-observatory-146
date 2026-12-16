@@ -1,6 +1,14 @@
 # Changelog
 
+## 1.5.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.4.0 — work-in-progress checkpoint
+## 2026-12-16 — work-in-progress checkpoint
+
+- Fixed: greet_name endpoint now returns JSONResponse for empty/whitespace name instead of raising HTTPException, resolving TestClient compatibility issue with FastAPI/Starlette 0.115.4/0.41.3
+- All 7 backend tests pass
 
 Partial code published for continued development. Known issues: STATUS.md.
 
