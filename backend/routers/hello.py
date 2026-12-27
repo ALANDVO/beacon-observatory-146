@@ -2,6 +2,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 from datetime import datetime, timezone
 from typing import Optional
+from fastapi.responses import JSONResponse
 
 router = APIRouter(prefix="/api", tags=["hello"])
 
@@ -17,7 +18,12 @@ async def get_hello():
 @router.post("/hello")
 async def post_hello(request: HelloRequest):
     """Post hello with optional name parameter"""
-    name = request.name or "World"
+    name = request.name
+    if not name or not name.strip():
+        return JSONResponse(
+            status_code=400,
+            content={"message": "Hello,!", "detail": "Name cannot be empty", "status": "error"}
+        )
     timestamp = request.timestamp or datetime.now(timezone.utc)
     
     return {
@@ -30,7 +36,6 @@ async def post_hello(request: HelloRequest):
 async def greet_name(name: str):
     """Personalized greeting endpoint"""
     if not name.strip():
-        from fastapi.responses import JSONResponse
         return JSONResponse(
             status_code=400,
             content={"message": "Hello,!", "detail": "Name cannot be empty", "status": "error"}
