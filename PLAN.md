@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-continue-implementation
+user-authentication
 
 ## Roadmap
 
@@ -14,6 +14,20 @@ Status: done
 
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
+
+### user-authentication — User Authentication
+
+Status: in_progress
+
+Acceptance:
+- POST /api/login authenticates user with valid credentials
+- POST /api/register creates new user account
+- GET /api/me returns current user info
+- All existing endpoints remain functional
+
+Implementation: `backend/routers/auth.py`, `backend/main.py`
+
+Tests: `tests/backend/test_main.py`
 
 ---
 
