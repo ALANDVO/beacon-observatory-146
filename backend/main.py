@@ -23,6 +23,9 @@ app.add_middleware(
 from backend.routers.hello import router as hello_router
 app.include_router(hello_router)
 
+from backend.routers.auth import router as auth_router
+app.include_router(auth_router)
+
 # Mount static files for frontend (use correct relative path)
 src_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "src")
 app.mount("/static", StaticFiles(directory=src_dir), name="static")

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "continue-implementation",
+  "current_feature": "user-authentication",
   "features": [
     {
       "id": "continue-implementation",
@@ -11,6 +11,19 @@
       ],
       "implementation": [],
       "tests": []
+    },
+    {
+      "id": "user-authentication",
+      "title": "User Authentication",
+      "status": "in_progress",
+      "acceptance": [
+        "POST /api/login authenticates user with valid credentials",
+        "POST /api/register creates new user account",
+        "GET /api/me returns current user info",
+        "All existing endpoints remain functional"
+      ],
+      "implementation": ["backend/routers/auth.py", "backend/main.py"],
+      "tests": ["tests/backend/test_main.py"]
     }
   ]
 }
